@@ -1,1 +1,367 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --barva-ozadja: #f6f5f2;
+  --barva-kartice: #ffffff;
+  --barva-besedila: #1f2328;
+  --barva-tiha: #6b7280;
+  --barva-robu: #e3e1dc;
+  --barva-poudarka: #c2410c;
+  --barva-poudarka-temna: #9a3412;
+  --barva-napake: #b91c1c;
+  --polmer: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--barva-besedila);
+  background: var(--barva-ozadja);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--barva-poudarka-temna);
+}
+
+p {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.vsebina {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Glava */
+
+.glava {
+  background: var(--barva-kartice);
+  border-bottom: 1px solid var(--barva-robu);
+}
+
+.glava-vrstica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.znamka {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--barva-poudarka);
+  text-decoration: none;
+}
+
+.glava nav,
+.zavihki {
+  display: flex;
+  gap: 1rem;
+}
+
+.glava nav a,
+.zavihki a {
+  color: var(--barva-besedila);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.glava nav a.aktivna,
+.zavihki a.aktivna {
+  border-bottom-color: var(--barva-poudarka);
+}
+
+.zavihki {
+  margin: 0.5rem 0 1.25rem;
+  border-bottom: 1px solid var(--barva-robu);
+}
+
+.stevec {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--barva-poudarka);
+  color: #fff;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+/* Postavitev */
+
+.podnaslov,
+.tiho {
+  color: var(--barva-tiha);
+}
+
+.nazaj {
+  display: inline-block;
+  margin: 0.5rem 0;
+  text-decoration: none;
+}
+
+.mreza {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.mreza.dve {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.postavitev {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .postavitev {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.kartica {
+  display: block;
+  background: var(--barva-kartice);
+  border: 1px solid var(--barva-robu);
+  border-radius: var(--polmer);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kartica.povezava {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.kartica.povezava:hover {
+  border-color: var(--barva-poudarka);
+}
+
+.vrstica {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.raztegni {
+  flex: 1;
+}
+
+.orodja {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.orodja label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--barva-tiha);
+}
+
+/* Seznami */
+
+.seznam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seznam.tesen {
+  margin: 0.5rem 0;
+}
+
+.vrstica-seznama {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--barva-robu);
+}
+
+.vrstica-seznama.povezava {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vrstica-seznama.povezava:hover {
+  background: #fbfaf8;
+}
+
+.vrstica-seznama p {
+  margin: 0.15rem 0 0;
+}
+
+.neaktivna {
+  opacity: 0.55;
+}
+
+.cena {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.skupaj {
+  border-top: 1px solid var(--barva-robu);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Obrazci */
+
+.polje {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--barva-tiha);
+}
+
+input[type='text'],
+select,
+textarea {
+  font: inherit;
+  color: var(--barva-besedila);
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--barva-robu);
+  border-radius: 6px;
+  background: #fff;
+}
+
+input.kratko {
+  width: 6rem;
+  text-align: right;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Gumbi */
+
+.gumb {
+  display: inline-block;
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--barva-poudarka);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--barva-poudarka-temna);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gumb:hover:not(:disabled) {
+  background: #fff4ed;
+}
+
+.gumb.poln {
+  background: var(--barva-poudarka);
+  color: #fff;
+}
+
+.gumb.poln:hover:not(:disabled) {
+  background: var(--barva-poudarka-temna);
+}
+
+.gumb.drugoten {
+  border-color: var(--barva-robu);
+  color: var(--barva-besedila);
+}
+
+.gumb.nevaren {
+  border-color: #fecaca;
+  color: var(--barva-napake);
+}
+
+.gumb.majhen {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.gumb:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sporočila */
+
+.napaka {
+  color: var(--barva-napake);
+}
+
+.opozorilo {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: #fff7e6;
+  color: #92400e;
+}
+
+/* Statusi naročila */
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: #eceae6;
+}
+
+.status-caka-na-sprejem {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-sprejeto {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-placano {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.status-v-dostavi {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.status-dostavljeno {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-zavrnjeno,
+.status-preklicano {
+  background: #f3f4f6;
+  color: #6b7280;
+}

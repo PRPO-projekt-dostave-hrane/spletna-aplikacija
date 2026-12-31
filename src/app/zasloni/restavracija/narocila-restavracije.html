@@ -1,0 +1,60 @@
+<app-glava-restavracije [id]="id()" />
+
+<div class="orodja">
+  <label>
+    Status
+    <select (change)="nastaviStatus($event)">
+      <option value="" [selected]="status() === ''">Vsi</option>
+      @for (s of statusi; track s) {
+        <option [value]="s" [selected]="s === status()">{{ opisStatusa[s] }}</option>
+      }
+    </select>
+  </label>
+  <button class="gumb drugoten" [disabled]="narocila.isLoading()" (click)="narocila.reload()">Osveži</button>
+</div>
+
+@if (napaka(); as napaka) {
+  <p class="napaka">{{ napaka }}</p>
+}
+
+@if (narocila.error()) {
+  <p class="napaka">Naročil ni mogoče naložiti. Preveri, ali storitev naročila teče.</p>
+} @else if (seznam(); as seznam) {
+  <ul class="seznam">
+    @for (n of seznam; track n.id) {
+      <li class="kartica">
+        <div class="vrstica">
+          <strong class="raztegni">{{ n.ustvarjeno | date: 'd. M. y, HH:mm' }}</strong>
+          <span [class]="razredStatusa(n.status)">{{ opisStatusa[n.status] }}</span>
+        </div>
+        <ul class="seznam tesen">
+          @for (p of n.postavke; track p.jedId) {
+            <li>{{ p.kolicina }} × {{ p.ime }}</li>
+          }
+        </ul>
+        <p class="tiho">Dostava: {{ n.naslovDostave }} · Skupaj {{ evri(vCente(n.skupaj.znesek)) }}</p>
+        @if (gumbi(n.status).length > 0) {
+          <div class="vrstica">
+            @for (g of gumbi(n.status); track g.dejanje) {
+              <button
+                class="gumb"
+                [class.poln]="g.glavni"
+                [class.drugoten]="!g.glavni"
+                [disabled]="vTeku() !== undefined"
+                (click)="izvedi(n, g.dejanje)"
+              >
+                {{ g.oznaka }}
+              </button>
+            }
+          </div>
+        } @else if (n.status === 'SPREJETO') {
+          <p class="tiho">Čaka na plačilo stranke.</p>
+        }
+      </li>
+    } @empty {
+      <li class="tiho">Ni naročil.</li>
+    }
+  </ul>
+} @else {
+  <p class="tiho">Nalagam …</p>
+}
