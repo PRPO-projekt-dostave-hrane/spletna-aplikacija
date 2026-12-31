@@ -28,3 +28,11 @@ Aplikacija teče na `http://localhost:4200`. Razvojni strežnik zahteve na `/v1/
 ng build
 ng test --watch=false
 ```
+
+## Vsebnik
+
+Slika se zgradi z večstopenjskim `Dockerfile`: prva stopnja zgradi aplikacijo z Node.js, druga jo streže z nginx. [nginx.conf](nginx.conf) pošilja `/v1/restavracije` storitvi `katalog`, `/v1/narocila` pa storitvi `narocila`, zato slika teče skupaj z njima, npr. v repozitoriju [namestitev](https://github.com/PRPO-projekt-dostave-hrane/namestitev).
+
+```shell
+docker build -t matick1/spletna-aplikacija:1.0.0 .
+```
