@@ -1,0 +1,11 @@
+<h1>Moja naročila</h1>
+
+<ul class="seznam">
+  @for (id of mojaNarocila.ids(); track id) {
+    <li><app-vrstica-narocila [id]="id" /></li>
+  } @empty {
+    <li class="tiho">
+      Nisi še oddal naročila. <a routerLink="/restavracije">Izberi restavracijo</a>.
+    </li>
+  }
+</ul>

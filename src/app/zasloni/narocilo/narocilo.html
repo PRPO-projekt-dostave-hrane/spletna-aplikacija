@@ -1,0 +1,71 @@
+<a routerLink="/narocila" class="nazaj">← Moja naročila</a>
+
+@if (podatki(); as n) {
+  <div class="vrstica">
+    <h1 class="raztegni">Naročilo</h1>
+    <span [class]="razredStatusa(n.status)">{{ opisStatusa[n.status] }}</span>
+  </div>
+  <p class="podnaslov">
+    {{ imeRestavracije() ?? n.restavracijaId }} · {{ n.ustvarjeno | date: 'd. M. y, HH:mm' }}
+  </p>
+  <p>{{ razlaga[n.status] }}</p>
+
+  <section class="kartica">
+    <ul class="seznam">
+      @for (p of n.postavke; track p.jedId) {
+        <li class="vrstica">
+          <span class="raztegni">{{ p.kolicina }} × {{ p.ime }}</span>
+          <span>{{ evri(vCente(p.cena.znesek) * p.kolicina) }}</span>
+        </li>
+      }
+    </ul>
+    <p class="vrstica skupaj"><span class="raztegni">Skupaj</span><strong>{{ evri(vCente(n.skupaj.znesek)) }}</strong></p>
+    <p class="tiho">Dostava: {{ n.naslovDostave }}</p>
+    @if (n.transakcijaId) {
+      <p class="tiho">Transakcija: {{ n.transakcijaId }}</p>
+    }
+  </section>
+
+  @if (napaka(); as napaka) {
+    <p class="napaka">{{ napaka }}</p>
+  }
+
+  <div class="vrstica">
+    @if (n.status === 'SPREJETO') {
+      <button class="gumb poln" [disabled]="vTeku()" (click)="placaj()">
+        Plačaj {{ evri(vCente(n.skupaj.znesek)) }}
+      </button>
+    }
+    @if (lahkoPreklice(n.status)) {
+      <button class="gumb drugoten" [disabled]="vTeku()" (click)="preklici()">Prekliči naročilo</button>
+    }
+    <button class="gumb drugoten" [disabled]="narocilo.isLoading()" (click)="narocilo.reload()">Osveži</button>
+  </div>
+
+  @if (n.status === 'DOSTAVLJENO') {
+    <section class="kartica">
+      <h2>Ocena</h2>
+      @if (oddanaOcena(); as o) {
+        <p>Hvala! Ocenil si z {{ o.ocena }} ★.</p>
+      } @else {
+        <label class="polje">
+          Ocena
+          <select (change)="nastaviOceno($event)">
+            @for (z of zvezdice; track z) {
+              <option [value]="z" [selected]="z === ocena()">{{ z }} ★</option>
+            }
+          </select>
+        </label>
+        <label class="polje">
+          Komentar (neobvezno)
+          <textarea maxlength="500" rows="3" [value]="komentar()" (input)="komentar.set(vrednost($event))"></textarea>
+        </label>
+        <button class="gumb poln" [disabled]="vTeku()" (click)="oceni()">Oddaj oceno</button>
+      }
+    </section>
+  }
+} @else if (narocilo.error()) {
+  <p class="napaka">Naročila ni mogoče naložiti.</p>
+} @else {
+  <p class="tiho">Nalagam …</p>
+}

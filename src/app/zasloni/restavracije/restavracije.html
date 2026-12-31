@@ -1,0 +1,35 @@
+<h1>Restavracije</h1>
+
+<div class="orodja">
+  <label>
+    Kuhinja
+    <select (change)="kuhinja.set(vrednost($event))">
+      <option value="" [selected]="kuhinja() === ''">Vse</option>
+      @for (k of kuhinje(); track k) {
+        <option [value]="k" [selected]="k === kuhinja()">{{ k }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (restavracije.error()) {
+  <p class="napaka">Restavracij ni mogoče naložiti. Preveri, ali katalog teče.</p>
+} @else if (seznam(); as seznam) {
+  <div class="mreza">
+    @for (r of seznam; track r.id) {
+      <a class="kartica povezava" [routerLink]="['/restavracije', r.id]">
+        <h2>{{ r.ime }}</h2>
+        <p class="tiho">{{ r.kuhinja }} · {{ r.naslov }}</p>
+        @if (r.povprecnaOcena !== undefined && r.povprecnaOcena !== null) {
+          <p>★ {{ r.povprecnaOcena.toFixed(1) }}</p>
+        } @else {
+          <p class="tiho">Še brez ocen</p>
+        }
+      </a>
+    } @empty {
+      <p class="tiho">Ni restavracij s to kuhinjo.</p>
+    }
+  </div>
+} @else {
+  <p class="tiho">Nalagam …</p>
+}

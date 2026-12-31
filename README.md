@@ -1,59 +1,30 @@
-# SpletnaAplikacija
+# Dostava hrane - spletna aplikacija
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Frontend za sistem dostave hrane, napisan v Angularju. Podpira [uporabniške zgodbe](https://github.com/PRPO-projekt-dostave-hrane/dokumentacija/blob/main/docs/uporabniske-zgodbe.md) za dve vlogi:
 
-## Development server
+- **stranka**: pregled restavracij in menijev, košarica in oddaja naročila, plačilo, preklic, sledenje statusu in ocena;
+- **restavracija**: sprejem in zavrnitev naročil, prevzem in dostava (dostavljalec je del restavracije), urejanje menija.
 
-To start a local development server, run:
+Prijave ni: na začetni strani izbereš vlogo. Naročila, ki jih oddaš kot stranka, si aplikacija zapomni v brskalniku.
 
-```bash
+## Zahteve
+
+- Node.js 24
+- Angular CLI (`npm install -g @angular/cli`)
+- tekoče storitve katalog (port 8081) in naročila (port 8080), npr. z `docker compose up -d` v repozitoriju [namestitev](https://github.com/PRPO-projekt-dostave-hrane/namestitev)
+
+## Razvoj
+
+```shell
+npm ci
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Aplikacija teče na `http://localhost:4200`. Razvojni strežnik zahteve na `/v1/restavracije` pošilja katalogu, na `/v1/narocila` pa naročilom ([proxy.conf.json](proxy.conf.json)), zato brskalnik vidi en izvor in CORS ni potreben.
 
-## Code scaffolding
+## Gradnja in testi
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
+```shell
 ng build
+ng test --watch=false
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

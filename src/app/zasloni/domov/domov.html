@@ -1,0 +1,30 @@
+<h1>Dostava hrane</h1>
+<p class="podnaslov">Kako boš uporabljal aplikacijo?</p>
+
+<div class="mreza dve">
+  <section class="kartica">
+    <h2>Naročam hrano</h2>
+    <p>Izberi restavracijo, sestavi naročilo, plačaj in spremljaj dostavo.</p>
+    <a routerLink="/restavracije" class="gumb">Na restavracije</a>
+  </section>
+
+  <section class="kartica">
+    <h2>Sem restavracija</h2>
+    <p>Sprejemaj naročila, označi prevzem in dostavo ter urejaj meni.</p>
+    @if (restavracije.error()) {
+      <p class="napaka">Restavracij ni mogoče naložiti.</p>
+    } @else if (restavracije.isLoading()) {
+      <p class="tiho">Nalagam …</p>
+    } @else {
+      <div class="vrstica">
+        <select aria-label="Restavracija" (change)="izbrana.set(vrednost($event))">
+          <option value="" [selected]="izbrana() === ''">Izberi restavracijo</option>
+          @for (r of seznam(); track r.id) {
+            <option [value]="r.id" [selected]="r.id === izbrana()">{{ r.ime }}</option>
+          }
+        </select>
+        <button class="gumb" [disabled]="izbrana() === ''" (click)="odpri()">Naprej</button>
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,83 @@
+<a routerLink="/restavracije" class="nazaj">← Restavracije</a>
+
+@if (restavracija.error()) {
+  <p class="napaka">Restavracije ni mogoče naložiti.</p>
+} @else if (podatki(); as r) {
+  <h1>{{ r.ime }}</h1>
+  <p class="podnaslov">{{ r.kuhinja }} · {{ r.naslov }}</p>
+} @else {
+  <p class="tiho">Nalagam …</p>
+}
+
+<div class="postavitev">
+  <section>
+    <h2>Meni</h2>
+    @if (jedi.error()) {
+      <p class="napaka">Menija ni mogoče naložiti.</p>
+    } @else if (seznamJedi(); as seznam) {
+      <ul class="seznam">
+        @for (jed of seznam; track jed.id) {
+          <li class="vrstica-seznama" [class.neaktivna]="!jed.razpolozljiva">
+            <div class="raztegni">
+              <strong>{{ jed.ime }}</strong>
+              @if (jed.opis) {
+                <p class="tiho">{{ jed.opis }}</p>
+              }
+            </div>
+            <span class="cena">{{ evri(vCente(jed.cena.znesek)) }}</span>
+            @if (jed.razpolozljiva) {
+              <button class="gumb" (click)="kosarica.dodaj(id(), jed)">
+                Dodaj
+                @if (kolicina(jed.id) > 0) {
+                  ({{ kolicina(jed.id) }})
+                }
+              </button>
+            } @else {
+              <span class="tiho">Ni na voljo</span>
+            }
+          </li>
+        } @empty {
+          <li class="tiho">Restavracija nima jedi v meniju.</li>
+        }
+      </ul>
+    } @else {
+      <p class="tiho">Nalagam …</p>
+    }
+  </section>
+
+  <aside class="kartica">
+    <h2>Košarica</h2>
+    @if (drugaRestavracija()) {
+      <p class="opozorilo">V košarici so jedi iz druge restavracije. Ko dodaš jed od tu, se košarica izprazni.</p>
+    }
+    @for (p of postavke(); track p.jed.id) {
+      <div class="vrstica">
+        <span class="raztegni">{{ p.kolicina }} × {{ p.jed.ime }}</span>
+        <span>{{ evri(vCente(p.jed.cena.znesek) * p.kolicina) }}</span>
+        <button class="gumb majhen drugoten" (click)="kosarica.zmanjsaj(p.jed.id)" aria-label="Odstrani enega">−</button>
+      </div>
+    } @empty {
+      <p class="tiho">Košarica je prazna.</p>
+    }
+
+    @if (postavke().length > 0) {
+      <p class="vrstica skupaj"><span class="raztegni">Skupaj</span><strong>{{ evri(skupaj()) }}</strong></p>
+      <label class="polje">
+        Naslov dostave
+        <input
+          type="text"
+          maxlength="200"
+          placeholder="Večna pot 113, Ljubljana"
+          [value]="naslov()"
+          (input)="naslov.set(vrednost($event))"
+        />
+      </label>
+      @if (napaka(); as napaka) {
+        <p class="napaka">{{ napaka }}</p>
+      }
+      <button class="gumb poln" [disabled]="!lahkoOddam()" (click)="oddaj()">
+        {{ oddajam() ? 'Oddajam …' : 'Oddaj naročilo' }}
+      </button>
+    }
+  </aside>
+</div>

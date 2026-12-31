@@ -1,0 +1,49 @@
+<app-glava-restavracije [id]="id()" />
+
+<div class="postavitev">
+  <section>
+    <h2>Jedi v meniju</h2>
+    @if (jedi.error()) {
+      <p class="napaka">Menija ni mogoče naložiti. Preveri, ali katalog teče.</p>
+    } @else if (seznam(); as seznam) {
+      <ul class="seznam">
+        @for (jed of seznam; track jed.id) {
+          <li><app-urejanje-jedi [restavracijaId]="id()" [jed]="jed" (spremenjena)="jedi.reload()" /></li>
+        } @empty {
+          <li class="tiho">Meni je prazen. Dodaj prvo jed.</li>
+        }
+      </ul>
+    } @else {
+      <p class="tiho">Nalagam …</p>
+    }
+  </section>
+
+  <aside class="kartica">
+    <h2>Nova jed</h2>
+    <label class="polje">
+      Ime
+      <input type="text" maxlength="120" [value]="ime()" (input)="ime.set(vrednost($event))" />
+    </label>
+    <label class="polje">
+      Opis (neobvezno)
+      <textarea maxlength="500" rows="2" [value]="opis()" (input)="opis.set(vrednost($event))"></textarea>
+    </label>
+    <label class="polje">
+      Cena v €
+      <input type="text" inputmode="decimal" placeholder="9,50" [value]="cena()" (input)="cena.set(vrednost($event))" />
+    </label>
+    @if (cena() !== '' && veljavnaCena() === undefined) {
+      <p class="napaka">Cena mora biti število, npr. 9,50.</p>
+    }
+    <label class="vrstica">
+      <input type="checkbox" [checked]="razpolozljiva()" (change)="razpolozljiva.set(oznaceno($event))" />
+      Na voljo
+    </label>
+    @if (napaka(); as napaka) {
+      <p class="napaka">{{ napaka }}</p>
+    }
+    <button class="gumb poln" [disabled]="!lahkoDodam()" (click)="dodaj()">
+      {{ dodajam() ? 'Dodajam …' : 'Dodaj jed' }}
+    </button>
+  </aside>
+</div>
